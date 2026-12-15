@@ -1,0 +1,46 @@
+{
+  "name": "learn-mcp-step-05",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "cf dev",
+    "build": "cf build",
+    "deploy": "node db/prepare.ts && cf deploy --secrets-file .dev.vars.deploy",
+    "test": "node db/check.ts --worker",
+    "typecheck": "cf workers types && tsc",
+    "test:db": "node db/check.ts",
+    "test:worker": "vitest run",
+    "migrate": "node db/run.ts migrate",
+    "seed": "node db/run.ts seed",
+    "verify:dev": "node db/verify.ts",
+    "check:step-05": "node db/preflight.ts",
+    "migrate:step-05": "node db/run.ts migrate --step-05",
+    "verify:step-05": "node db/verify.ts step-05",
+    "seed:step-05": "node db/run.ts seed --step-05",
+    "deploy:dry-run": "node db/prepare.ts && cf deploy --dry-run --secrets-file .dev.vars.deploy",
+    "prepare:step-05": "node db/prepare.ts --provision",
+    "check:reader": "node db/prepare.ts"
+  },
+  "dependencies": {
+    "@better-auth/cimd": "^1.7.30",
+    "@better-auth/mcp": "^1.7.30",
+    "@modelcontextprotocol/server": "2.4.0",
+    "agents": "0.36.0",
+    "better-auth": "^1.7.30",
+    "jose": "^6.3.1",
+    "pg": "^8.23.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "2.0.3",
+    "@cloudflare/vitest-plugin": "1.11.3",
+    "@types/node": "24.19.5",
+    "@types/pg": "^8.23.1",
+    "auth": "^1.7.30",
+    "cf": "1.1.0",
+    "embedded-postgres": "^19.0.0-beta.20",
+    "typescript": "7.0.2",
+    "vite": "8.4.2",
+    "vitest": "5.0.5"
+  }
+}
